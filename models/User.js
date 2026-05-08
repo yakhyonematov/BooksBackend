@@ -5,7 +5,12 @@ const UserSchema = new mongoose.Schema({
     familiya: String,
     yosh: Number,
     email: String,
-    parol: String 
+    parol: String,
+
+    role: {
+    type:    String,
+    default: "user"   // default role
+  }
 }
 )
 

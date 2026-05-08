@@ -1,5 +1,6 @@
 const User = require("../models/User");
 const bcrypt = require("bcrypt");
+const generateToken = require("../utils/generateToken")
 
 const { registerSchema, loginSchema } = require("../validators/userValidator");
 
@@ -12,6 +13,18 @@ exports.createUser = async (req, res) => {
         res.status(500).json(`Muammo shunaqa bo'lyapti: ${error.message}`)
     }
 }
+
+exports.getUsers = async (req, res) => {
+    const users = await User.find()
+    res.json(users)
+}
+
+ exports.profile = async (req, res) => {
+    res.status(200).json({
+        message: "Himoyalangan profile page",
+        user: req.user
+    })
+ }
 
 exports.registerUser = async (req, res) => {
   try {
@@ -78,6 +91,12 @@ exports.loginUser = async (req, res) => {
     if (!isMatch) {
       res.status(400).json({ message: "Login yoki parol xato!" });
     }
+
+    const token = generateToken(user);
+    res.status(200).json({
+      message: "Login successful",
+      token, // token clientga yuboriladi
+    });
 
     const { parol: _, ...userWithoutPassword } = user.toObject();
     res
