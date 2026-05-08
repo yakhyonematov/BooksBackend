@@ -2,7 +2,7 @@ const mongoose = require("mongoose")
 
 async function connectDB() {
     try {
-        await mongoose.connect("mongodb://localhost:27017/yakyo");
+        await mongoose.connect(process.env.Mongo_URL);
         console.log("Database connected succesfully!")
     } catch (error) {
         console.log(error.message);
